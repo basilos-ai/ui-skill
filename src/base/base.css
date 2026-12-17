@@ -1,0 +1,119 @@
+body:has(.studio-base) {
+  scrollbar-gutter: auto;
+}
+
+.studio-base .base-identity[data-slot='menu-trigger'] {
+  @apply flex h-12 w-full items-center justify-start gap-2 rounded-md text-sidebar-foreground;
+  padding-inline: var(--space-2) !important;
+}
+
+.base-list {
+  container-type: inline-size;
+  [data-example='base/toolbar'] [data-slot='button'] {
+    padding-inline: var(--control-px) !important;
+  }
+}
+
+.base-dialog[data-slot='dialog-content'] {
+  align-items: stretch;
+}
+
+.base-table {
+  /* The first and last columns reserve space for the row controls. */
+  --data-width: calc(100cqi - 7.5rem - 2px);
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th,
+  td {
+    height: calc(var(--control-md) + var(--space-2));
+    font-weight: var(--font-weight-normal);
+  }
+  th:not(:first-child, :last-child),
+  td:not(:first-child, :last-child) {
+    padding-inline: var(--space-3);
+  }
+  td {
+    height: calc(var(--control-md) + var(--space-2) + 0.5px);
+    border-top: 1px solid var(--border);
+  }
+  tr[data-drop='true'] {
+    background: var(--accent);
+  }
+  .base-name {
+    width: calc(var(--data-width) * 0.288);
+  }
+  th.base-description {
+    width: calc(var(--data-width) * 0.269);
+  }
+  .base-date {
+    white-space: nowrap;
+  }
+  .base-detail-dates,
+  .base-detail-description {
+    display: none;
+  }
+}
+
+.base-subtable {
+  container-type: inline-size;
+  table {
+    min-width: 50rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  th:first-child {
+    width: 29.2%;
+  }
+  th:nth-child(2) {
+    width: 24%;
+  }
+  th:nth-child(3) {
+    width: 21.25%;
+  }
+  th:first-child,
+  td:first-child:not(:only-child) {
+    padding-inline-start: calc(var(--control-md) + var(--space-2) + var(--space-3));
+    padding-inline-end: var(--space-3);
+  }
+  th:last-child,
+  td:last-child:not(:only-child) {
+    padding-inline: var(--space-3);
+  }
+  .base-empty {
+    height: calc(3 * var(--control-md));
+  }
+}
+
+@container (width < 56rem) {
+  .base-table {
+    .base-date {
+      display: none;
+    }
+    .base-detail-dates {
+      display: block;
+    }
+    .base-name,
+    th.base-description {
+      width: calc(var(--data-width) / 2);
+    }
+  }
+}
+
+@container (width < 32rem) {
+  .base-table {
+    .base-description {
+      display: none;
+    }
+    .base-name {
+      /* Expanded rows still span six columns, so reserve the full visible width. */
+      width: var(--data-width);
+    }
+    .base-detail-description {
+      display: block;
+    }
+    .base-detail {
+      padding-inline: var(--space-3);
+    }
+  }
+}

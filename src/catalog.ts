@@ -1,7 +1,8 @@
 import type { ComponentType } from 'react'
-import { Bell, ListChecks, MessageSquare, SquareLibrary, TvMinimal } from 'lucide-react'
+import { Bell, ListChecks, MessageSquare, SquareLibrary, Table2, TvMinimal } from 'lucide-react'
 import { Library } from './library/Library'
 import { AosWork } from './aos-work/AosWork'
+import { Base } from './base/Base'
 import { Checklist, Feedback, Notifications } from './templates'
 
 const modules = import.meta.glob<{ Example: ComponentType }>(
@@ -75,6 +76,7 @@ export const examples = demos.map(([id, title, label, name]) => {
 
 export const templates = [
   { title: 'Library', id: 'library', Icon: SquareLibrary, Page: Library },
+  { title: '多维表格 - Base', id: 'base', Icon: Table2, Page: Base },
   { title: '新对话 - Aos Work', id: 'aos-work', Icon: TvMinimal, Page: AosWork },
   { title: '发布清单', id: 'checklist', Icon: ListChecks, Page: Checklist },
   { title: '通知偏好', id: 'notifications', Icon: Bell, Page: Notifications },
