@@ -1,0 +1,56 @@
+/* Extracted from apps/docs/app/global.css in vercel-labs/ui. Only preview-related rules are included. */
+:root {
+  color-scheme: light dark;
+}
+
+[data-color-scheme="system"] {
+  color-scheme: light dark;
+}
+
+[data-color-scheme="light"],
+.light {
+  color-scheme: light;
+}
+
+[data-color-scheme="dark"],
+.dark {
+  color-scheme: dark;
+}
+
+
+:root {
+  --background: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+  --foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, "SF Mono", SFMono-Regular, Menlo,
+    monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+/* The site is square: only marked shapes, like a pill or a drawn circle, keep
+   their curve, and /sink, which draws its own. */
+:not([data-round], .sink *),
+:not([data-round], .sink *)::before,
+:not([data-round], .sink *)::after {
+  border-radius: 0 !important;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

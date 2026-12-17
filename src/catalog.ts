@@ -1,0 +1,70 @@
+import type { ComponentType } from 'react'
+
+const modules = import.meta.glob<{ Example: ComponentType }>(
+  './examples/components/*/react/*.tsx',
+  { eager: true },
+)
+
+const demos = [
+  ['accordion', 'Accordion', 'accordion/basic'],
+  ['alert-dialog', 'Alert Dialog', 'alert-dialog/basic'],
+  ['autocomplete', 'Autocomplete', 'autocomplete/demo'],
+  ['avatar', 'Avatar', 'avatar/basic'],
+  ['button', 'Button', 'button/basic'],
+  ['calendar', 'Calendar', 'calendar/basic'],
+  ['carousel', 'Carousel', 'carousel/basic'],
+  ['checkbox', 'Checkbox', 'checkbox/basic'],
+  ['collapsible', 'Collapsible', 'collapsible/basic'],
+  ['color-picker', 'Color Picker', 'color-picker/basic'],
+  ['combobox', 'Combobox', 'combobox/demo'],
+  ['command', 'Command', 'command/demo'],
+  ['date-input', 'Date Input', 'date-input/basic'],
+  ['date-picker', 'Date Picker', 'date-picker/basic'],
+  ['dialog', 'Dialog', 'dialog/basic'],
+  ['drawer', 'Drawer', 'drawer/basic'],
+  ['field', 'Field', 'field/input'],
+  ['file-input', 'File Input', 'file-input/basic'],
+  ['hover-card', 'Hover Card', 'hover-card/basic'],
+  ['image-cropper', 'Image Cropper', 'image-cropper/basic'],
+  ['input', 'Input', 'input/basic'],
+  ['label', 'Label', 'label/basic'],
+  ['listbox', 'Listbox', 'listbox/basic'],
+  ['menu', 'Menu', 'menu/basic'],
+  ['menubar', 'Menubar', 'menubar/demo'],
+  ['meter', 'Meter', 'meter/basic'],
+  ['navigation-menu', 'Navigation Menu', 'navigation-menu/basic'],
+  ['number-input', 'Number Input', 'number-input/basic'],
+  ['otp-input', 'OTP Input', 'otp-input/basic'],
+  ['pagination', 'Pagination', 'pagination/basic'],
+  ['password-input', 'Password Input', 'password-input/basic'],
+  ['popover', 'Popover', 'popover/basic'],
+  ['preferences', 'Preferences', 'preferences/basic'],
+  ['progress', 'Progress', 'progress/basic'],
+  ['radio', 'Radio', 'radio/basic'],
+  ['rating', 'Rating', 'rating/basic'],
+  ['resizable', 'Resizable', 'resizable/basic'],
+  ['scroll-area', 'Scroll Area', 'scroll-area/basic'],
+  ['segmented-control', 'Segmented Control', 'segmented-control/basic'],
+  ['select', 'Select', 'select/demo'],
+  ['separator', 'Separator', 'separator/basic'],
+  ['slider', 'Slider', 'slider/basic'],
+  ['switch', 'Switch', 'switch/basic'],
+  ['tabs', 'Tabs', 'tabs/basic'],
+  ['textarea', 'Textarea', 'textarea/basic'],
+  ['time-input', 'Time Input', 'date-input/time'],
+  ['timeline', 'Timeline', 'timeline/demo'],
+  ['toast', 'Toast', 'toast/demo'],
+  ['toggle', 'Toggle', 'toggle/basic'],
+  ['token-input', 'Token Input', 'token-input/demo'],
+  ['toolbar', 'Toolbar', 'toolbar/demo'],
+  ['tooltip', 'Tooltip', 'tooltip/basic'],
+  ['tree', 'Tree', 'tree/demo'],
+  ['trigger-menu', 'Trigger Menu', 'trigger-menu/demo'],
+  ['waterfall', 'Waterfall', 'waterfall/network'],
+] as const
+
+export const examples = demos.map(([id, title, name]) => {
+  const [component, file] = name.split('/')
+  const { Example } = modules[`./examples/components/${component}/react/${file}.tsx`]
+  return { id, title, name, Example }
+})

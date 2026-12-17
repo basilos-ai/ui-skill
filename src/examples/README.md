@@ -1,0 +1,5 @@
+# UI SDK React examples
+
+The examples in `components/`, their stylesheets, `styles/base.css`, `styles/tokens.css` and `shared/react/log.ts` are unmodified files from [vercel-labs/ui](https://github.com/vercel-labs/ui/tree/69d62871dbd7813f69074ae541168a9fe3b4aa59/examples) under the [Apache License 2.0](./LICENSE). The catalog uses the first React preview from each of the 55 component pages. The Time Input page uses the time example in the date-input directory.
+
+The Vite host uses the preview layout from [example-preview.tsx](https://github.com/vercel-labs/ui/blob/69d62871dbd7813f69074ae541168a9fe3b4aa59/apps/docs/components/example-preview.tsx). The file `styles/docs.css` extracts the font, color, shape and rendering rules that affect these previews from the [documentation stylesheet](https://github.com/vercel-labs/ui/blob/69d62871dbd7813f69074ae541168a9fe3b4aa59/apps/docs/app/global.css). The fonts directory contains the Latin Geist and Geist Mono web fonts used by ui-sdk.dev, their SIL Open Font Licenses and the site's font declarations adapted for local URLs.
