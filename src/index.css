@@ -57,6 +57,7 @@
 @import './examples/components/trigger-menu/trigger-menu.css' layer(examples);
 @import './examples/components/waterfall/waterfall.css' layer(examples);
 @import './ui-sdk.css';
+@import './aos-work/aos-work.css';
 
 @layer base {
   * {
