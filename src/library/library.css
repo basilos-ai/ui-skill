@@ -1,0 +1,228 @@
+body:has(.library) {
+  scrollbar-gutter: auto;
+}
+.library {
+  @apply flex h-dvh overflow-hidden bg-background text-sm leading-(--leading-body) text-foreground;
+  svg {
+    @apply size-(--icon-md) shrink-0;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  .lib-icon {
+    @apply grid size-(--control-sm) shrink-0 place-items-center rounded-md hover:bg-muted;
+  }
+  .lib-brand {
+    @apply grid size-8 shrink-0 place-items-center rounded-sm bg-primary text-primary-foreground;
+    svg {
+      @apply size-[22px];
+      stroke-width: 1.5;
+    }
+  }
+}
+
+.lib-drawer {
+  @apply m-0 h-dvh max-h-none bg-sidebar text-sidebar-foreground backdrop:bg-black/10;
+}
+
+.lib-sidebar {
+  @apply flex h-dvh w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground;
+  nav button {
+    @apply flex h-(--control-md) items-center gap-2 rounded-md px-2 text-left hover:bg-sidebar-accent;
+    &[aria-current] {
+      @apply bg-sidebar-accent text-sidebar-accent-foreground;
+    }
+  }
+  .lib-space {
+    line-height: 0;
+  }
+  .lib-space [data-slot='segmented-control'] {
+    @apply flex w-full bg-sidebar-accent;
+    [data-slot='segmented-control-item'] {
+      @apply flex-1 font-normal leading-(--leading-body) text-foreground;
+    }
+  }
+}
+
+.lib-search {
+  @apply flex h-(--control-md) shrink-0 items-center gap-2 rounded-md border border-input px-2 text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50;
+  input {
+    @apply min-w-0 flex-1 text-foreground outline-none placeholder:text-muted-foreground;
+  }
+}
+
+.lib-tree {
+  @apply mt-2 min-h-28 flex-1 overflow-auto;
+  scrollbar-color: var(--border) transparent;
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--space-8)), transparent);
+  padding-bottom: var(--space-6);
+  ul {
+    @apply ml-3.5 border-l pl-2;
+  }
+  li {
+    @apply py-px;
+  }
+  .lib-tree-row {
+    @apply flex h-[30px] items-center gap-2 rounded-sm px-2 hover:bg-sidebar-accent;
+    &[data-active='true'] {
+      @apply bg-sidebar-accent text-sidebar-accent-foreground;
+    }
+    button {
+      @apply h-full;
+    }
+    button:first-child:not(:only-child) {
+      @apply grid w-4 place-items-center text-muted-foreground;
+      svg {
+        @apply size-3;
+      }
+    }
+    button:only-child {
+      @apply pl-5;
+    }
+  }
+}
+
+.lib-bar {
+  @apply flex h-11 shrink-0 items-center gap-2 border-b px-2;
+  > nav {
+    @apply relative flex min-w-0 flex-1 items-center gap-1 overflow-x-auto text-xs;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, black calc(100% - var(--space-6)), transparent);
+    &::before {
+      content: '';
+      @apply mr-1 h-4 border-l border-border;
+    }
+    > div {
+      @apply flex h-(--control-sm) shrink-0 items-center rounded-md pl-2 pr-2 hover:bg-muted;
+      > button:first-child {
+        @apply flex h-full items-center gap-1.5;
+        span {
+          @apply max-w-[7.5rem];
+        }
+      }
+      svg {
+        @apply size-(--icon-sm);
+      }
+      > button:last-child {
+        @apply ml-1 grid size-4 place-items-center rounded-sm text-muted-foreground opacity-0 hover:text-foreground;
+      }
+      &:is([aria-current], :hover, :focus-within) > button:last-child {
+        @apply opacity-100;
+      }
+      &[aria-current] {
+        @apply bg-muted;
+      }
+    }
+  }
+}
+.lib-path {
+  @apply flex shrink-0 items-center gap-2 overflow-x-auto border-b px-4 py-2 whitespace-nowrap;
+  button:hover {
+    @apply underline;
+  }
+}
+
+.lib-toolbar {
+  @apply -my-px flex shrink-0 flex-wrap items-center gap-3;
+  .lib-btn {
+    @apply flex h-(--control-md) shrink-0 items-center justify-center gap-2 rounded-md border border-input px-(--control-px) whitespace-nowrap hover:bg-muted;
+    &.lib-primary {
+      @apply border-transparent bg-primary text-primary-foreground hover:bg-primary/80;
+    }
+    svg {
+      @apply size-(--icon-sm);
+    }
+  }
+  .lib-search {
+    @apply min-w-36 flex-1;
+    max-width: 20rem;
+  }
+  .lib-count {
+    @apply absolute -top-1.5 -right-1.5 grid size-[18px] place-items-center rounded-full bg-amber-500 text-[10px] text-white;
+  }
+  .lib-views {
+    @apply flex items-center gap-1 rounded-md border p-1;
+    button {
+      @apply grid size-(--control-xs) place-items-center rounded-sm hover:bg-muted aria-pressed:bg-muted;
+    }
+  }
+}
+
+.lib-table {
+  @apply min-h-0 overflow-auto rounded-md border;
+  scrollbar-color: var(--border) transparent;
+  table {
+    @apply min-w-full table-fixed border-separate border-spacing-0 whitespace-nowrap;
+  }
+  tr {
+    @apply bg-background;
+  }
+  tbody tr:hover {
+    @apply bg-muted;
+  }
+  tr[aria-selected='true'] {
+    @apply bg-secondary;
+  }
+  th,
+  td {
+    @apply h-10 bg-inherit px-3 text-left font-normal;
+    &:first-child,
+    &:last-child {
+      @apply w-12 px-0 text-center;
+    }
+    &:last-child {
+      @apply sticky right-0 w-[54px] pl-(--control-gap);
+    }
+  }
+  th {
+    @apply sticky top-0 z-10 bg-background font-normal;
+  }
+  th:last-child {
+    z-index: 11;
+  }
+  td {
+    @apply border-t;
+  }
+  td button {
+    @apply text-left;
+  }
+  .lib-menu [data-slot='menu-trigger'] {
+    @apply mx-auto grid size-(--control-sm) place-items-center rounded-md p-0;
+    box-shadow: none;
+  }
+}
+
+.lib-cards {
+  @apply grid min-h-0 gap-3 overflow-auto;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  &[data-view='卡片'] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  &[data-view='胶片'] {
+    @apply flex;
+    .lib-card {
+      @apply w-72 shrink-0;
+    }
+  }
+}
+.lib-card {
+  @apply min-w-0 rounded-xl border bg-card p-3 text-card-foreground hover:bg-muted/50 data-[selected=true]:border-primary;
+  > button {
+    @apply grid w-full gap-2 py-3;
+    svg {
+      @apply mx-auto size-10 text-muted-foreground;
+    }
+  }
+}
+.lib-dialog[data-slot='dialog-content'] {
+  align-items: stretch;
+}
+@media (width < 40rem), (height < 32rem) {
+  .lib-toolbar {
+    @apply flex-nowrap gap-2 overflow-x-auto py-1.5;
+    scrollbar-width: thin;
+    .lib-search {
+      @apply w-48 flex-none;
+    }
+  }
+}
