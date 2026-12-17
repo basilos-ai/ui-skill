@@ -1,0 +1,354 @@
+/* Resolve shadcn surfaces before entering the SDK's own token namespace. */
+:root {
+  --control-hover: var(--muted);
+  --item-hover: var(--accent);
+  --field-bg: transparent;
+  --invalid-opacity: 20%;
+  --danger-opacity: 10%;
+}
+:root.dark {
+  --field-bg: color-mix(in oklab, var(--input) 30%, transparent);
+  --invalid-opacity: 40%;
+  --danger-opacity: 20%;
+}
+
+[data-example],
+[data-drag-preview] {
+  --ink: var(--foreground);
+  --paper: var(--background);
+  --surface-1: var(--card);
+  --surface-2: var(--popover);
+  --surface-3: var(--popover);
+  --line: var(--input);
+  --line-faint: var(--border);
+  --line-disabled: var(--muted-foreground);
+  --tint: var(--control-hover);
+  --muted: var(--muted-foreground);
+  --accent: var(--primary);
+  --danger: var(--destructive);
+  --halo: color-mix(in oklab, var(--ring) 50%, transparent);
+  --danger-tint: color-mix(in oklab, var(--danger) var(--danger-opacity), transparent);
+  --backdrop: rgb(0 0 0 / 10%);
+  --shadow-drop: var(--shadow-xs);
+  --shadow-drop-pressed: 0 0 transparent;
+  --shadow-1: 0 0 0 1px var(--border);
+  --shadow-float: var(--shadow-md);
+  --shadow-2: var(--shadow-1), var(--shadow-float);
+  --shadow-3: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+  --radius-row: var(--radius-sm);
+  --radius-control: var(--radius-md);
+  --radius-surface: var(--radius-md);
+  --radius-popup: var(--radius-lg);
+  --size-sm: var(--control-sm);
+  --size: var(--control-md);
+  --size-lg: var(--control-lg);
+  --size-item: var(--control-md);
+  --size-icon: var(--icon-md);
+  --text-md: var(--text-sm);
+  --text-lg: var(--text-base);
+  --mono: var(--font-mono);
+  --leading: var(--leading-body);
+  --duration: var(--duration-normal);
+}
+
+/* Keep SDK layout, state attributes and positioning. Only skin visible parts. */
+@scope ([data-example]) {
+  button:not(:disabled, [data-disabled]),
+  [role='button'],
+  [role='switch'],
+  [role='checkbox'],
+  [role='radio'],
+  [role='tab'] {
+    cursor: pointer;
+  }
+
+  :is(
+    button:not([data-slot]),
+    [data-slot='button'],
+    [data-slot='dialog-trigger'],
+    [data-slot='alert-dialog-trigger'],
+    [data-slot='drawer-trigger'],
+    [data-slot='popover-trigger'],
+    [data-slot='file-input-trigger'],
+    [data-slot='carousel-previous'],
+    [data-slot='carousel-next'],
+    [data-slot='color-picker-eye-dropper'],
+    [data-slot='menu-trigger']:not([data-slot='menu-content'] *, [data-slot='menubar'] *),
+    [data-slot='select-trigger'],
+    [data-slot='date-picker-trigger'],
+    [data-slot='collapsible-trigger'],
+    button[data-slot='tooltip-trigger'],
+    [data-slot$='-close']:not([aria-label]),
+    [data-slot='toast-action']
+  ):not([data-variant='link']) {
+    gap: var(--control-gap);
+    font-weight: var(--font-weight-normal);
+    background: var(--field-bg);
+    box-shadow: inset 0 0 0 1px var(--input);
+    transition:
+      background-color var(--duration),
+      translate var(--duration-fast);
+    &:not(:has(> svg:only-child)) {
+      padding-inline: var(--control-px);
+    }
+    &:is(:hover, [aria-expanded='true']):not(:disabled, [data-disabled]) {
+      background: var(--tint);
+    }
+    &:active:not([aria-haspopup], :disabled, [data-disabled]) {
+      scale: none;
+      translate: 0 1px;
+    }
+    &[data-variant='ghost'] {
+      &:not(:hover, [aria-expanded='true']) {
+        background: transparent;
+      }
+      box-shadow: none;
+    }
+    &[data-variant='secondary'] {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      box-shadow: none;
+    }
+    &[data-variant='destructive'] {
+      background: var(--danger-tint);
+      color: var(--danger);
+      box-shadow: none;
+      &:hover {
+        background: color-mix(in oklab, var(--danger) calc(var(--danger-opacity) + 10%), transparent);
+      }
+    }
+    &:is(
+      [data-variant='solid'],
+      [aria-pressed='true'],
+      [data-copied],
+      [data-slot='button']:not([data-variant], [aria-pressed])
+    ) {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: none;
+      &:hover:not(:disabled, [data-disabled]) {
+        background: color-mix(in oklab, var(--primary) 80%, transparent);
+      }
+    }
+  }
+
+  :is(
+    [data-slot='input-group'],
+    [data-slot='password-input'],
+    [data-slot='number-input-group'],
+    [data-slot='combobox-chips'],
+    [data-slot='textarea'],
+    [data-slot='token-input-editor'],
+    [data-slot='date-picker'] > [data-slot='row']:has([data-slot='date-picker-input']),
+    [data-slot='input'],
+    [data-slot='field-control'],
+    [data-slot='combobox-input'],
+    [data-slot='autocomplete-input']
+  ):not(
+    :is(
+        [data-slot='input-group'],
+        [data-slot='password-input'],
+        [data-slot='number-input-group'],
+        [data-slot='combobox-chips']
+      )
+      *
+  ) {
+    background-color: var(--field-bg);
+    box-shadow: inset 0 0 0 1px var(--input);
+    &:is(:focus-visible, :has(input:focus-visible)) {
+      box-shadow: inset 0 0 0 1px var(--ring);
+      outline: var(--focus-width) solid var(--halo);
+    }
+    &:is([aria-invalid='true'], [data-invalid], :has([aria-invalid='true'])) {
+      box-shadow: inset 0 0 0 1px var(--danger);
+      outline: var(--focus-width) solid
+        color-mix(in oklab, var(--danger) var(--invalid-opacity), transparent);
+    }
+  }
+  :is(button, [role='switch'], [role='radio'], [role='checkbox']):focus-visible {
+    outline: var(--focus-width) solid var(--halo);
+    outline-offset: 0;
+  }
+  :is(button, input, textarea, select, [role='switch'], [role='radio'], [role='checkbox']):is(
+    :disabled,
+    [data-disabled],
+    [aria-disabled='true']
+  ) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  [data-slot='toggle'] {
+    box-shadow: inset 0 0 0 1px var(--input);
+    &[data-pressed] {
+      background: var(--item-hover);
+      color: var(--accent-foreground);
+    }
+  }
+  [data-slot='pagination-link']:is([aria-current='page'], [data-current], [data-active]) {
+    background: var(--field-bg);
+    box-shadow: inset 0 0 0 1px var(--input);
+  }
+  [data-slot='calendar-day'][data-selected]:not([data-range-middle]) {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: none;
+    border-radius: var(--radius-md);
+  }
+  [data-slot='switch'] {
+    width: var(--control-md);
+    height: var(--switch-height);
+    padding: 1px;
+    background: light-dark(var(--input), color-mix(in oklab, var(--input) 80%, transparent));
+    box-shadow: none;
+    &[data-checked] {
+      background: var(--primary);
+    }
+  }
+  [data-slot='switch-thumb'] {
+    background: light-dark(var(--background), var(--foreground));
+    box-shadow: none;
+    &[data-checked] {
+      background: light-dark(var(--background), var(--primary-foreground));
+      translate: calc(var(--control-md) - var(--icon-md) - 2px) 0;
+      &:dir(rtl) {
+        translate: calc(var(--icon-md) + 2px - var(--control-md)) 0;
+      }
+    }
+  }
+  [data-slot='checkbox']:is([data-checked], [data-indeterminate]) {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: none;
+  }
+  [data-slot='radio'][data-checked] {
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+  [data-slot='radio-indicator'] {
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+  }
+  [data-slot='slider-track'] {
+    height: var(--track-height);
+    background: var(--tint);
+    border-radius: 999px;
+    &[data-orientation='vertical'] {
+      width: var(--track-height);
+      height: 100%;
+    }
+  }
+  [data-slot='slider-thumb'] {
+    width: 12px;
+    height: 12px;
+    background: var(--background);
+    box-shadow:
+      0 0 0 1px var(--primary),
+      var(--shadow-xs);
+  }
+  [data-slot='meter-track'],
+  [data-slot='progress-track'] {
+    height: 8px;
+    padding: 0;
+    box-shadow: none;
+    background: var(--tint);
+  }
+  :is(
+    [data-slot='meter-indicator'],
+    [data-slot='slider-indicator'],
+    [data-slot='progress-indicator']:not([data-variant])
+  ) {
+    background-color: var(--primary);
+    border-radius: 999px;
+  }
+  :is([data-slot='tabs-list'], [data-slot='segmented-control']) {
+    background: var(--tint);
+    border-radius: var(--radius-lg);
+    margin: 0;
+    padding: 3px;
+  }
+  :is([data-slot='tabs-tab'], [data-slot='segmented-control-item']) {
+    height: calc(var(--size) - 6px);
+  }
+  :is([data-slot='tabs-tab'][data-selected], [data-slot='segmented-control-indicator']) {
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+  }
+  :is([data-slot$='-item'], [data-slot='menu-trigger'])[data-highlighted]:not(
+      [data-disabled],
+      [data-destructive]
+    ) {
+    background: var(--item-hover);
+    color: var(--accent-foreground);
+    box-shadow: none;
+  }
+  :is([data-slot$='-group-label'], [data-slot$='-shortcut']) {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    letter-spacing: normal;
+  }
+  :is(
+    [data-slot='dialog-backdrop'],
+    [data-slot='alert-dialog-backdrop'],
+    [data-slot='drawer-backdrop']
+  ) {
+    backdrop-filter: blur(2px);
+  }
+  :is(
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='hover-card-content']
+  ) {
+    padding: var(--space-4);
+    border-radius: var(--radius-xl);
+    color: var(--popover-foreground);
+  }
+  :is(
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content'],
+    [data-slot='menu-content'],
+    [data-slot='select-content']
+  ) {
+    transition: opacity var(--duration-fast) var(--ease-action);
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
+  }
+  :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+    transition-duration: var(--duration-panel);
+  }
+  :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-title);
+  }
+  :is([data-slot='tooltip-content'], [data-slot='tooltip-arrow']) {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+    box-shadow: none;
+  }
+  [data-slot='toast'] {
+    background: var(--sonner-normal-bg);
+    color: var(--sonner-normal-text);
+    box-shadow:
+      0 0 0 1px var(--sonner-normal-border),
+      var(--shadow-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-example] {
+    --duration: 0s;
+  }
+  [data-example] *,
+  .icon-action svg {
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .icon-action:is(:hover, :active) svg {
+    transform: none;
+  }
+}

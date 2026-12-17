@@ -1,60 +1,113 @@
-@import "@ui-sdk/core/layer.css";
-@import "tailwindcss";
-@import "./examples/fonts/fonts.css";
-@import "./examples/styles/docs.css";
-@import "./examples/styles/tokens.css";
-@import "./examples/styles/base.css";
-@import "./examples/components/accordion/accordion.css";
-@import "./examples/components/alert-dialog/alert-dialog.css";
-@import "./examples/components/autocomplete/autocomplete.css";
-@import "./examples/components/avatar/avatar.css";
-@import "./examples/components/button/button.css";
-@import "./examples/components/calendar/calendar.css";
-@import "./examples/components/carousel/carousel.css";
-@import "./examples/components/checkbox/checkbox.css";
-@import "./examples/components/collapsible/collapsible.css";
-@import "./examples/components/color-picker/color-picker.css";
-@import "./examples/components/combobox/combobox.css";
-@import "./examples/components/command/command.css";
-@import "./examples/components/date-input/date-input.css";
-@import "./examples/components/date-picker/date-picker.css";
-@import "./examples/components/dialog/dialog.css";
-@import "./examples/components/drawer/drawer.css";
-@import "./examples/components/field/field.css";
-@import "./examples/components/file-input/file-input.css";
-@import "./examples/components/hover-card/hover-card.css";
-@import "./examples/components/image-cropper/image-cropper.css";
-@import "./examples/components/input/input.css";
-@import "./examples/components/label/label.css";
-@import "./examples/components/listbox/listbox.css";
-@import "./examples/components/menu/menu.css";
-@import "./examples/components/menubar/menubar.css";
-@import "./examples/components/meter/meter.css";
-@import "./examples/components/navigation-menu/navigation-menu.css";
-@import "./examples/components/number-input/number-input.css";
-@import "./examples/components/otp-input/otp-input.css";
-@import "./examples/components/pagination/pagination.css";
-@import "./examples/components/password-input/password-input.css";
-@import "./examples/components/popover/popover.css";
-@import "./examples/components/preferences/preferences.css";
-@import "./examples/components/progress/progress.css";
-@import "./examples/components/radio/radio.css";
-@import "./examples/components/rating/rating.css";
-@import "./examples/components/resizable/resizable.css";
-@import "./examples/components/scroll-area/scroll-area.css";
-@import "./examples/components/segmented-control/segmented-control.css";
-@import "./examples/components/select/select.css";
-@import "./examples/components/separator/separator.css";
-@import "./examples/components/slider/slider.css";
-@import "./examples/components/switch/switch.css";
-@import "./examples/components/tabs/tabs.css";
-@import "./examples/components/textarea/textarea.css";
-@import "./examples/components/timeline/timeline.css";
-@import "./examples/components/toast/toast.css";
-@import "./examples/components/toggle/toggle.css";
-@import "./examples/components/token-input/token-input.css";
-@import "./examples/components/toolbar/toolbar.css";
-@import "./examples/components/tooltip/tooltip.css";
-@import "./examples/components/tree/tree.css";
-@import "./examples/components/trigger-menu/trigger-menu.css";
-@import "./examples/components/waterfall/waterfall.css";
+@import '@ui-sdk/core/layer.css';
+@import 'tailwindcss';
+@import './tokens.css';
+@import './examples/styles/base.css' layer(examples);
+@import './examples/components/accordion/accordion.css' layer(examples);
+@import './examples/components/alert-dialog/alert-dialog.css' layer(examples);
+@import './examples/components/autocomplete/autocomplete.css' layer(examples);
+@import './examples/components/avatar/avatar.css' layer(examples);
+@import './examples/components/button/button.css' layer(examples);
+@import './examples/components/calendar/calendar.css' layer(examples);
+@import './examples/components/carousel/carousel.css' layer(examples);
+@import './examples/components/checkbox/checkbox.css' layer(examples);
+@import './examples/components/collapsible/collapsible.css' layer(examples);
+@import './examples/components/color-picker/color-picker.css' layer(examples);
+@import './examples/components/combobox/combobox.css' layer(examples);
+@import './examples/components/command/command.css' layer(examples);
+@import './examples/components/date-input/date-input.css' layer(examples);
+@import './examples/components/date-picker/date-picker.css' layer(examples);
+@import './examples/components/dialog/dialog.css' layer(examples);
+@import './examples/components/drawer/drawer.css' layer(examples);
+@import './examples/components/field/field.css' layer(examples);
+@import './examples/components/file-input/file-input.css' layer(examples);
+@import './examples/components/hover-card/hover-card.css' layer(examples);
+@import './examples/components/image-cropper/image-cropper.css' layer(examples);
+@import './examples/components/input/input.css' layer(examples);
+@import './examples/components/label/label.css' layer(examples);
+@import './examples/components/listbox/listbox.css' layer(examples);
+@import './examples/components/menu/menu.css' layer(examples);
+@import './examples/components/menubar/menubar.css' layer(examples);
+@import './examples/components/meter/meter.css' layer(examples);
+@import './examples/components/navigation-menu/navigation-menu.css' layer(examples);
+@import './examples/components/number-input/number-input.css' layer(examples);
+@import './examples/components/otp-input/otp-input.css' layer(examples);
+@import './examples/components/pagination/pagination.css' layer(examples);
+@import './examples/components/password-input/password-input.css' layer(examples);
+@import './examples/components/popover/popover.css' layer(examples);
+@import './examples/components/preferences/preferences.css' layer(examples);
+@import './examples/components/progress/progress.css' layer(examples);
+@import './examples/components/radio/radio.css' layer(examples);
+@import './examples/components/rating/rating.css' layer(examples);
+@import './examples/components/resizable/resizable.css' layer(examples);
+@import './examples/components/scroll-area/scroll-area.css' layer(examples);
+@import './examples/components/segmented-control/segmented-control.css' layer(examples);
+@import './examples/components/select/select.css' layer(examples);
+@import './examples/components/separator/separator.css' layer(examples);
+@import './examples/components/slider/slider.css' layer(examples);
+@import './examples/components/switch/switch.css' layer(examples);
+@import './examples/components/tabs/tabs.css' layer(examples);
+@import './examples/components/textarea/textarea.css' layer(examples);
+@import './examples/components/timeline/timeline.css' layer(examples);
+@import './examples/components/toast/toast.css' layer(examples);
+@import './examples/components/toggle/toggle.css' layer(examples);
+@import './examples/components/token-input/token-input.css' layer(examples);
+@import './examples/components/toolbar/toolbar.css' layer(examples);
+@import './examples/components/tooltip/tooltip.css' layer(examples);
+@import './examples/components/tree/tree.css' layer(examples);
+@import './examples/components/trigger-menu/trigger-menu.css' layer(examples);
+@import './examples/components/waterfall/waterfall.css' layer(examples);
+@import './ui-sdk.css';
+
+@layer base {
+  * {
+    border-color: var(--border);
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+    scrollbar-width: thin;
+  }
+  html {
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Keep the header and both views in the same scroller that UI SDK locks for modals. */
+  body {
+    height: 100dvh;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+  @supports not (scrollbar-gutter: stable) {
+    body {
+      overflow-y: scroll;
+    }
+  }
+  :is(a, button):focus-visible {
+    outline: var(--focus-width) solid color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
+.nav-item {
+  @apply relative flex items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground;
+  &[aria-current] {
+    @apply font-medium text-foreground;
+    &::after {
+      content: '';
+      @apply absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary;
+    }
+  }
+}
+
+.icon-action {
+  @apply grid size-8 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground;
+  svg {
+    transition: transform var(--duration-icon) var(--ease-action);
+  }
+  &:hover svg {
+    transform: scale(var(--icon-hover));
+  }
+  &:active svg {
+    transform: scale(var(--icon-active));
+  }
+}
+a.icon-action:hover svg {
+  transform: translate(2px, -2px);
+  transition-duration: var(--duration-arrow);
+}
