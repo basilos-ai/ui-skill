@@ -25,6 +25,12 @@
 | Slider 轨道 | 4px | 6px | 4px |
 | Tooltip 字号 | 14px | 12px | 12px |
 
+## 界面文案与组件组合
+
+- 页面、卡片和列表项优先只展示一个标题（`title`），尽量避免添加描述（`desc`）
+- 必要的描述末尾不加中文或英文句号
+- 现有组件无法满足需求时，可以组合基础组件，使用项目的 Design Tokens 定义布局、样式和交互状态
+
 ## 组件与状态
 
 - 根节点 `.dark` 切换模式，首次跟随系统，手动选择保存在本地。正文使用系统字体栈。用 `bg-card text-card-foreground border-border` 或 `var(--card)` 引用同一语义。

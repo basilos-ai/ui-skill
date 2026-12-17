@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react'
+import { Bell, ListChecks, MessageSquare } from 'lucide-react'
+import { Checklist, Feedback, Notifications } from './templates'
 
 const modules = import.meta.glob<{ Example: ComponentType }>(
   './examples/components/*/react/*.tsx',
@@ -68,3 +70,9 @@ export const examples = demos.map(([id, title, label, name]) => {
   const { Example } = modules[`./examples/components/${component}/react/${file}.tsx`]
   return { id, title, label, name, Example }
 })
+
+export const templates = [
+  { title: '发布清单', id: 'checklist', Icon: ListChecks, Page: Checklist },
+  { title: '通知偏好', id: 'notifications', Icon: Bell, Page: Notifications },
+  { title: '体验反馈', id: 'feedback', Icon: MessageSquare, Page: Feedback },
+]

@@ -1,12 +1,18 @@
 import { useLayoutEffect, useState } from 'react'
-import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router'
+import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useOutletContext, useParams } from 'react-router'
 import { ArrowUpRight, Layers, Moon, Search, Sun } from 'lucide-react'
-import { examples } from './catalog'
+import { examples, templates } from './catalog'
 import { Foundations } from './Foundations'
+import { Playground, TemplatePage } from './Playground'
 import { groups } from './tokens'
 import './index.css'
 
 const total = groups.reduce((count, group) => count + group.tokens.length, 0)
+const navigation = [
+  { to: '/tokens', label: '设计变量', count: total },
+  { to: '/components', label: '组件预览', count: examples.length },
+  { to: '/playground', label: 'Playground', count: templates.length },
+]
 
 function Gallery({ query }: { query: string }) {
   const visible = examples.filter(({ id, title, label }) =>
@@ -20,7 +26,7 @@ function Gallery({ query }: { query: string }) {
     )
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-      {visible.map(({ id, title, label, name, Example }) => (
+      {visible.map(({ id, title, name, Example }) => (
         <section
           key={id}
           id={id}
@@ -41,7 +47,6 @@ function Gallery({ query }: { query: string }) {
             <h2 id={id + '-title'} className="text-base font-medium">
               {title}
             </h2>
-            <span className="text-xs text-muted-foreground">{label}</span>
             <a
               className="icon-action ml-auto"
               href={`https://ui-sdk.dev/docs/react/components/${id}`}
@@ -77,50 +82,54 @@ function useSearchField(placeholder: string) {
   return { query: search.trim().toLowerCase(), searchField }
 }
 
-function TokensPage({ dark }: { dark: boolean }) {
-  const { query, searchField } = useSearchField('搜索变量')
-  useLayoutEffect(() => {
-    document.body.scrollTo(0, 0)
-  }, [])
-  return <Foundations query={query} dark={dark} search={searchField} />
-}
-
-function ComponentsPage() {
-  const { query, searchField } = useSearchField('搜索组件')
-  const { componentId } = useParams()
+function usePageScroll(componentId?: string) {
   useLayoutEffect(() => {
     if (componentId) document.getElementById(componentId)?.scrollIntoView()
     else document.body.scrollTo(0, 0)
   }, [componentId])
+}
+
+function TokensPage() {
+  const dark = useOutletContext<boolean>()
+  const { query, searchField } = useSearchField('搜索变量')
+  usePageScroll()
+  return <Foundations query={query} dark={dark} search={searchField} />
+}
+
+function ExamplesPage({ playground = false }: { playground?: boolean }) {
+  const { query, searchField } = useSearchField(playground ? '搜索模板' : '搜索组件')
+  const { componentId } = useParams()
+  usePageScroll(componentId)
   if (componentId && !examples.some((item) => item.id === componentId))
     return <Navigate to="/components" replace />
   return (
     <>
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Components</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            UI SDK 的 {examples.length} 个交互示例，共用 Workbench 与 Studio 主题。
-          </p>
-        </div>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          {playground ? 'Playground' : 'Components'}
+        </h1>
         {searchField}
       </div>
 
-      <Gallery query={query} />
+      {playground ? <Playground query={query} /> : <Gallery query={query} />}
     </>
   )
 }
 
-// Existing bookmarks use short hashes such as #dialog.
+// Keep both #dialog and #/components/dialog bookmarks working.
 function LegacyLink() {
+  const { hash } = useLocation()
   const { componentId } = useParams()
-  const match = examples.find((item) => item.id === componentId)
+  const path = hash.match(/^#\/?(components(?:\/[\w-]+)?|playground)\/?$/)?.[1]
+  if (path) return <Navigate to={'/' + path} replace />
+  const id = componentId ?? hash.replace(/^#\/?/, '')
+  const match = examples.find((item) => item.id === id)
   return <Navigate to={match ? '/components/' + match.id : '/tokens'} replace />
 }
 
-export default function App() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+function CatalogLayout() {
   const { pathname } = useLocation()
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   function toggleTheme() {
     document.documentElement.classList.toggle('dark', !dark)
     localStorage.setItem('ui-sdk-theme', dark ? 'light' : 'dark')
@@ -130,31 +139,27 @@ export default function App() {
   const themeLabel = dark ? '切换到浅色' : '切换到深色'
   return (
     <>
-      <header className="sticky top-0 z-20 border-b bg-background">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:gap-9 sm:px-8">
+      <header className="sticky top-0 z-20 border-b border-border bg-background text-foreground">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-(--space-2) px-(--space-2) sm:gap-(--space-8) sm:px-(--space-8)">
           <Link
-            className="flex shrink-0 items-center gap-2 font-semibold tracking-tight"
+            className="flex shrink-0 items-center gap-(--space-2) rounded-md text-base leading-(--leading-title) font-semibold tracking-tight"
             to="/tokens"
             aria-label="UI SDK"
           >
-            <span className="grid size-7 place-items-center rounded-md bg-primary text-primary-foreground">
-              <Layers size={17} />
+            <span className="grid size-(--control-sm) place-items-center rounded-md bg-primary text-primary-foreground">
+              <Layers size="var(--icon-md)" />
             </span>
             <span className="hidden sm:inline">UI SDK</span>
           </Link>
-          <nav aria-label="主导航" className="flex h-full items-stretch gap-4 sm:gap-6">
-            <NavLink className="nav-item" to="/tokens">
-              设计变量
-              <span className="max-[360px]:hidden rounded-sm bg-secondary px-1.5 text-xs leading-5 text-secondary-foreground">
-                {total}
-              </span>
-            </NavLink>
-            <NavLink className="nav-item" to="/components">
-              组件预览
-              <span className="max-[360px]:hidden rounded-sm bg-secondary px-1.5 text-xs leading-5 text-secondary-foreground">
-                {examples.length}
-              </span>
-            </NavLink>
+          <nav aria-label="主导航" className="flex h-full flex-1 justify-evenly gap-(--space-2) sm:flex-none sm:gap-(--space-6)">
+            {navigation.map(({ to, label, count }) => (
+              <NavLink key={to} className="nav-item" to={to}>
+                {label}
+                <span className="hidden rounded-sm bg-secondary px-(--control-gap) text-xs leading-(--leading-body) text-secondary-foreground sm:inline">
+                  {count}
+                </span>
+              </NavLink>
+            ))}
           </nav>
           <button
             className="icon-action ml-auto"
@@ -162,19 +167,30 @@ export default function App() {
             title={themeLabel}
             onClick={toggleTheme}
           >
-            {dark ? <Sun size={16} /> : <Moon size={16} />}
+            {dark ? <Sun size="var(--icon-md)" /> : <Moon size="var(--icon-md)" />}
           </button>
         </div>
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:p-8">
-        <Routes key={pathname}>
-          <Route path="/tokens" element={<TokensPage dark={dark} />} />
-          <Route path="/components/:componentId?" element={<ComponentsPage />} />
-          <Route path="/:componentId" element={<LegacyLink />} />
-          <Route path="*" element={<Navigate to="/tokens" replace />} />
-        </Routes>
+        <Outlet key={pathname} context={dark} />
       </main>
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/playground/:templateId" element={<TemplatePage />} />
+      <Route element={<CatalogLayout />}>
+        <Route path="/tokens" element={<TokensPage />} />
+        <Route path="/components/:componentId?" element={<ExamplesPage />} />
+        <Route path="/playground" element={<ExamplesPage playground />} />
+      </Route>
+      <Route path="/" element={<LegacyLink />} />
+      <Route path="/:componentId" element={<LegacyLink />} />
+      <Route path="*" element={<Navigate to="/tokens" replace />} />
+    </Routes>
   )
 }

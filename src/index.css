@@ -68,7 +68,7 @@
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  /* Keep the header and both views in the same scroller that UI SDK locks for modals. */
+  /* Keep the header and pages in the same scroller that UI SDK locks for modals. */
   body {
     height: 100dvh;
     overflow-y: auto;
@@ -85,7 +85,7 @@
 }
 
 .nav-item {
-  @apply relative flex items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground;
+  @apply relative flex items-center gap-(--control-gap) text-sm leading-(--leading-body) whitespace-nowrap text-muted-foreground hover:text-foreground;
   &[aria-current] {
     @apply font-medium text-foreground;
     &::after {
@@ -95,8 +95,13 @@
   }
 }
 
+/* Let standalone pages use their own column widths instead of the demo width. */
+[data-example^="template/"] :is([data-slot="progress"], [data-slot="textarea"]) {
+  width: 100%;
+}
+
 .icon-action {
-  @apply grid size-8 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground;
+  @apply grid size-(--control-md) shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground;
   svg {
     transition: transform var(--duration-icon) var(--ease-action);
   }
