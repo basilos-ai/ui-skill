@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
-import { Bell, ListChecks, MessageSquare, SquareLibrary, Table2, TvMinimal } from 'lucide-react'
+import { Bell, ListChecks, MessageSquare, SquareCheckBig, SquareLibrary, Table2, TvMinimal } from 'lucide-react'
+import { OA } from './oa/OA'
 import { Library } from './library/Library'
 import { AosWork } from './aos-work/AosWork'
 import { Base } from './base/Base'
@@ -75,6 +76,7 @@ export const examples = demos.map(([id, title, label, name]) => {
 })
 
 export const templates = [
+  { title: 'OA 审批平台', id: 'oa', Icon: SquareCheckBig, Page: OA },
   { title: 'Library', id: 'library', Icon: SquareLibrary, Page: Library },
   { title: '多维表格 - Base', id: 'base', Icon: Table2, Page: Base },
   { title: '新对话 - Aos Work', id: 'aos-work', Icon: TvMinimal, Page: AosWork },

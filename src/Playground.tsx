@@ -4,7 +4,9 @@ import { ChevronRight } from 'lucide-react'
 import { templates } from './catalog'
 
 export function Playground({ query }: { query: string }) {
-  const visible = templates.filter(({ title, id }) => title.includes(query) || id.includes(query))
+  const visible = templates.filter(
+    ({ title, id }) => title.toLowerCase().includes(query) || id.includes(query),
+  )
   if (!visible.length) {
     return (
       <p role="status" className="text-sm text-muted-foreground">

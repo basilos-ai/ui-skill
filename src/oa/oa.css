@@ -1,0 +1,20 @@
+body:has(.oa-app) {
+  scrollbar-gutter: auto;
+}
+
+/* Let controls fill their column instead of the component preview width. */
+.oa-app [data-example^='oa/'] {
+  :is(
+    [data-slot='field'],
+    [data-slot='select-trigger'],
+    [data-slot='textarea'],
+    [data-slot='input-group']
+  ),
+  [data-slot='input']:not([data-slot='input-group'] *) {
+    min-width: 0;
+    width: 100%;
+  }
+  [data-slot='dialog-content'] {
+    align-items: stretch;
+  }
+}
